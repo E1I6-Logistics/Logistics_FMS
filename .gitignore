@@ -168,3 +168,5 @@ robots_ws/
 # Mosquitto runtime data
 infra/mosquitto/data/
 infra/mosquitto/log/
+
+/omx_ws/Logistics_OMX/
