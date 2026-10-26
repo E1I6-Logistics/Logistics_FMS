@@ -1,0 +1,2814 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.9">
+  <world name="logitle">
+    <gravity>0 0 -9.80665</gravity>
+    <physics name="one_millisecond" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+    </physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics">
+      <engine filename="gz-physics-dartsim-plugin" />
+    </plugin>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands" />
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster" />
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <scene>
+      <ambient>0.65 0.65 0.65 1</ambient>
+      <background>0.85 0.87 0.90 1</background>
+      <shadows>true</shadows>
+    </scene>
+    <light name="ceiling_light" type="directional">
+      <pose>0 0 4 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.3 0.3 0.3 1</specular>
+      <direction>-0.3 0.2 -1</direction>
+      <cast_shadows>true</cast_shadows>
+      <attenuation>
+        <range>100</range>
+        <constant>1</constant>
+        <linear>0</linear>
+        <quadratic>0</quadratic>
+      </attenuation>
+    </light>
+    <model name="smooth_tile_floor">
+      <static>true</static>
+      <link name="structure">
+        <visual name="floor_visual">
+          <pose>0.65 0.05 -0.025 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>5.6 3 0.05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.22 0.23 0.24 1</ambient>
+            <diffuse>0.22 0.23 0.24 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <collision name="floor_collision">
+          <pose>0.65 0.05 -0.025 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>5.6 3 0.05</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0</slip1>
+                <slip2>0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <visual name="tile_0_0_visual">
+          <pose>-1.2 -1.2 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.27 0.27 0.28 1</ambient>
+            <diffuse>0.27 0.27 0.28 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_0_1_visual">
+          <pose>-1.2 -0.9 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.286 0.286 0.296 1</ambient>
+            <diffuse>0.286 0.286 0.296 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_0_2_visual">
+          <pose>-1.2 -0.6 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.274 0.274 0.284 1</ambient>
+            <diffuse>0.274 0.274 0.284 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_0_3_visual">
+          <pose>-1.2 -0.3 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.29 0.29 0.3 1</ambient>
+            <diffuse>0.29 0.29 0.3 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_0_4_visual">
+          <pose>-1.2 0 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.278 0.278 0.288 1</ambient>
+            <diffuse>0.278 0.278 0.288 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_0_5_visual">
+          <pose>-1.2 0.3 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.294 0.294 0.304 1</ambient>
+            <diffuse>0.294 0.294 0.304 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_0_6_visual">
+          <pose>-1.2 0.6 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.282 0.282 0.292 1</ambient>
+            <diffuse>0.282 0.282 0.292 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_0_7_visual">
+          <pose>-1.2 0.9 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.27 0.27 0.28 1</ambient>
+            <diffuse>0.27 0.27 0.28 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_0_8_visual">
+          <pose>-1.2 1.2 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.286 0.286 0.296 1</ambient>
+            <diffuse>0.286 0.286 0.296 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_0_9_visual">
+          <pose>-1.2 1.5 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.274 0.274 0.284 1</ambient>
+            <diffuse>0.274 0.274 0.284 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_1_0_visual">
+          <pose>-0.9 -1.2 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.282 0.282 0.292 1</ambient>
+            <diffuse>0.282 0.282 0.292 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_1_1_visual">
+          <pose>-0.9 -0.9 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.27 0.27 0.28 1</ambient>
+            <diffuse>0.27 0.27 0.28 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_1_2_visual">
+          <pose>-0.9 -0.6 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.286 0.286 0.296 1</ambient>
+            <diffuse>0.286 0.286 0.296 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_1_3_visual">
+          <pose>-0.9 -0.3 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.274 0.274 0.284 1</ambient>
+            <diffuse>0.274 0.274 0.284 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_1_4_visual">
+          <pose>-0.9 0 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.29 0.29 0.3 1</ambient>
+            <diffuse>0.29 0.29 0.3 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_1_5_visual">
+          <pose>-0.9 0.3 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.278 0.278 0.288 1</ambient>
+            <diffuse>0.278 0.278 0.288 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_1_6_visual">
+          <pose>-0.9 0.6 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.294 0.294 0.304 1</ambient>
+            <diffuse>0.294 0.294 0.304 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_1_7_visual">
+          <pose>-0.9 0.9 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.282 0.282 0.292 1</ambient>
+            <diffuse>0.282 0.282 0.292 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_1_8_visual">
+          <pose>-0.9 1.2 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.27 0.27 0.28 1</ambient>
+            <diffuse>0.27 0.27 0.28 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_1_9_visual">
+          <pose>-0.9 1.5 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.286 0.286 0.296 1</ambient>
+            <diffuse>0.286 0.286 0.296 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_2_0_visual">
+          <pose>-0.6 -1.2 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.294 0.294 0.304 1</ambient>
+            <diffuse>0.294 0.294 0.304 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_2_1_visual">
+          <pose>-0.6 -0.9 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.282 0.282 0.292 1</ambient>
+            <diffuse>0.282 0.282 0.292 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_2_2_visual">
+          <pose>-0.6 -0.6 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.27 0.27 0.28 1</ambient>
+            <diffuse>0.27 0.27 0.28 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_2_3_visual">
+          <pose>-0.6 -0.3 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.286 0.286 0.296 1</ambient>
+            <diffuse>0.286 0.286 0.296 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_2_4_visual">
+          <pose>-0.6 0 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.274 0.274 0.284 1</ambient>
+            <diffuse>0.274 0.274 0.284 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_2_5_visual">
+          <pose>-0.6 0.3 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.29 0.29 0.3 1</ambient>
+            <diffuse>0.29 0.29 0.3 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_2_6_visual">
+          <pose>-0.6 0.6 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.278 0.278 0.288 1</ambient>
+            <diffuse>0.278 0.278 0.288 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_2_7_visual">
+          <pose>-0.6 0.9 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.294 0.294 0.304 1</ambient>
+            <diffuse>0.294 0.294 0.304 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_2_8_visual">
+          <pose>-0.6 1.2 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.282 0.282 0.292 1</ambient>
+            <diffuse>0.282 0.282 0.292 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_2_9_visual">
+          <pose>-0.6 1.5 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.27 0.27 0.28 1</ambient>
+            <diffuse>0.27 0.27 0.28 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_3_0_visual">
+          <pose>-0.3 -1.2 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.278 0.278 0.288 1</ambient>
+            <diffuse>0.278 0.278 0.288 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_3_1_visual">
+          <pose>-0.3 -0.9 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.294 0.294 0.304 1</ambient>
+            <diffuse>0.294 0.294 0.304 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_3_2_visual">
+          <pose>-0.3 -0.6 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.282 0.282 0.292 1</ambient>
+            <diffuse>0.282 0.282 0.292 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_3_3_visual">
+          <pose>-0.3 -0.3 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.27 0.27 0.28 1</ambient>
+            <diffuse>0.27 0.27 0.28 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_3_4_visual">
+          <pose>-0.3 0 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.286 0.286 0.296 1</ambient>
+            <diffuse>0.286 0.286 0.296 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_3_5_visual">
+          <pose>-0.3 0.3 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.274 0.274 0.284 1</ambient>
+            <diffuse>0.274 0.274 0.284 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_3_6_visual">
+          <pose>-0.3 0.6 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.29 0.29 0.3 1</ambient>
+            <diffuse>0.29 0.29 0.3 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_3_7_visual">
+          <pose>-0.3 0.9 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.278 0.278 0.288 1</ambient>
+            <diffuse>0.278 0.278 0.288 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_3_8_visual">
+          <pose>-0.3 1.2 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.294 0.294 0.304 1</ambient>
+            <diffuse>0.294 0.294 0.304 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_3_9_visual">
+          <pose>-0.3 1.5 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.282 0.282 0.292 1</ambient>
+            <diffuse>0.282 0.282 0.292 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_4_0_visual">
+          <pose>0 -1.2 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.29 0.29 0.3 1</ambient>
+            <diffuse>0.29 0.29 0.3 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_4_1_visual">
+          <pose>0 -0.9 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.278 0.278 0.288 1</ambient>
+            <diffuse>0.278 0.278 0.288 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_4_2_visual">
+          <pose>0 -0.6 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.294 0.294 0.304 1</ambient>
+            <diffuse>0.294 0.294 0.304 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_4_3_visual">
+          <pose>0 -0.3 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.282 0.282 0.292 1</ambient>
+            <diffuse>0.282 0.282 0.292 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_4_4_visual">
+          <pose>0 0 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.27 0.27 0.28 1</ambient>
+            <diffuse>0.27 0.27 0.28 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_4_5_visual">
+          <pose>0 0.3 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.286 0.286 0.296 1</ambient>
+            <diffuse>0.286 0.286 0.296 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_4_6_visual">
+          <pose>0 0.6 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.274 0.274 0.284 1</ambient>
+            <diffuse>0.274 0.274 0.284 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_4_7_visual">
+          <pose>0 0.9 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.29 0.29 0.3 1</ambient>
+            <diffuse>0.29 0.29 0.3 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_4_8_visual">
+          <pose>0 1.2 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.278 0.278 0.288 1</ambient>
+            <diffuse>0.278 0.278 0.288 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_4_9_visual">
+          <pose>0 1.5 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.294 0.294 0.304 1</ambient>
+            <diffuse>0.294 0.294 0.304 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_5_0_visual">
+          <pose>0.3 -1.2 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.274 0.274 0.284 1</ambient>
+            <diffuse>0.274 0.274 0.284 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_5_1_visual">
+          <pose>0.3 -0.9 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.29 0.29 0.3 1</ambient>
+            <diffuse>0.29 0.29 0.3 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_5_2_visual">
+          <pose>0.3 -0.6 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.278 0.278 0.288 1</ambient>
+            <diffuse>0.278 0.278 0.288 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_5_3_visual">
+          <pose>0.3 -0.3 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.294 0.294 0.304 1</ambient>
+            <diffuse>0.294 0.294 0.304 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_5_4_visual">
+          <pose>0.3 0 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.282 0.282 0.292 1</ambient>
+            <diffuse>0.282 0.282 0.292 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_5_5_visual">
+          <pose>0.3 0.3 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.27 0.27 0.28 1</ambient>
+            <diffuse>0.27 0.27 0.28 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_5_6_visual">
+          <pose>0.3 0.6 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.286 0.286 0.296 1</ambient>
+            <diffuse>0.286 0.286 0.296 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_5_7_visual">
+          <pose>0.3 0.9 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.274 0.274 0.284 1</ambient>
+            <diffuse>0.274 0.274 0.284 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_5_8_visual">
+          <pose>0.3 1.2 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.29 0.29 0.3 1</ambient>
+            <diffuse>0.29 0.29 0.3 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_5_9_visual">
+          <pose>0.3 1.5 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.278 0.278 0.288 1</ambient>
+            <diffuse>0.278 0.278 0.288 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_6_0_visual">
+          <pose>0.6 -1.2 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.286 0.286 0.296 1</ambient>
+            <diffuse>0.286 0.286 0.296 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_6_1_visual">
+          <pose>0.6 -0.9 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.274 0.274 0.284 1</ambient>
+            <diffuse>0.274 0.274 0.284 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_6_2_visual">
+          <pose>0.6 -0.6 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.29 0.29 0.3 1</ambient>
+            <diffuse>0.29 0.29 0.3 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_6_3_visual">
+          <pose>0.6 -0.3 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.278 0.278 0.288 1</ambient>
+            <diffuse>0.278 0.278 0.288 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_6_4_visual">
+          <pose>0.6 0 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.294 0.294 0.304 1</ambient>
+            <diffuse>0.294 0.294 0.304 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_6_5_visual">
+          <pose>0.6 0.3 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.282 0.282 0.292 1</ambient>
+            <diffuse>0.282 0.282 0.292 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_6_6_visual">
+          <pose>0.6 0.6 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.27 0.27 0.28 1</ambient>
+            <diffuse>0.27 0.27 0.28 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_6_7_visual">
+          <pose>0.6 0.9 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.286 0.286 0.296 1</ambient>
+            <diffuse>0.286 0.286 0.296 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_6_8_visual">
+          <pose>0.6 1.2 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.274 0.274 0.284 1</ambient>
+            <diffuse>0.274 0.274 0.284 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_6_9_visual">
+          <pose>0.6 1.5 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.29 0.29 0.3 1</ambient>
+            <diffuse>0.29 0.29 0.3 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_7_0_visual">
+          <pose>0.9 -1.2 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.27 0.27 0.28 1</ambient>
+            <diffuse>0.27 0.27 0.28 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_7_1_visual">
+          <pose>0.9 -0.9 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.286 0.286 0.296 1</ambient>
+            <diffuse>0.286 0.286 0.296 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_7_2_visual">
+          <pose>0.9 -0.6 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.274 0.274 0.284 1</ambient>
+            <diffuse>0.274 0.274 0.284 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_7_3_visual">
+          <pose>0.9 -0.3 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.29 0.29 0.3 1</ambient>
+            <diffuse>0.29 0.29 0.3 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_7_4_visual">
+          <pose>0.9 0 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.278 0.278 0.288 1</ambient>
+            <diffuse>0.278 0.278 0.288 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_7_5_visual">
+          <pose>0.9 0.3 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.294 0.294 0.304 1</ambient>
+            <diffuse>0.294 0.294 0.304 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_7_6_visual">
+          <pose>0.9 0.6 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.282 0.282 0.292 1</ambient>
+            <diffuse>0.282 0.282 0.292 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_7_7_visual">
+          <pose>0.9 0.9 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.27 0.27 0.28 1</ambient>
+            <diffuse>0.27 0.27 0.28 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_7_8_visual">
+          <pose>0.9 1.2 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.286 0.286 0.296 1</ambient>
+            <diffuse>0.286 0.286 0.296 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_7_9_visual">
+          <pose>0.9 1.5 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.274 0.274 0.284 1</ambient>
+            <diffuse>0.274 0.274 0.284 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_8_0_visual">
+          <pose>1.2 -1.2 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.282 0.282 0.292 1</ambient>
+            <diffuse>0.282 0.282 0.292 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_8_1_visual">
+          <pose>1.2 -0.9 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.27 0.27 0.28 1</ambient>
+            <diffuse>0.27 0.27 0.28 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_8_2_visual">
+          <pose>1.2 -0.6 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.286 0.286 0.296 1</ambient>
+            <diffuse>0.286 0.286 0.296 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_8_3_visual">
+          <pose>1.2 -0.3 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.274 0.274 0.284 1</ambient>
+            <diffuse>0.274 0.274 0.284 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_8_4_visual">
+          <pose>1.2 0 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.29 0.29 0.3 1</ambient>
+            <diffuse>0.29 0.29 0.3 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_8_5_visual">
+          <pose>1.2 0.3 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.278 0.278 0.288 1</ambient>
+            <diffuse>0.278 0.278 0.288 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_8_6_visual">
+          <pose>1.2 0.6 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.294 0.294 0.304 1</ambient>
+            <diffuse>0.294 0.294 0.304 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_8_7_visual">
+          <pose>1.2 0.9 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.282 0.282 0.292 1</ambient>
+            <diffuse>0.282 0.282 0.292 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_8_8_visual">
+          <pose>1.2 1.2 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.27 0.27 0.28 1</ambient>
+            <diffuse>0.27 0.27 0.28 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_8_9_visual">
+          <pose>1.2 1.5 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.286 0.286 0.296 1</ambient>
+            <diffuse>0.286 0.286 0.296 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_9_0_visual">
+          <pose>1.5 -1.2 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.294 0.294 0.304 1</ambient>
+            <diffuse>0.294 0.294 0.304 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_9_1_visual">
+          <pose>1.5 -0.9 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.282 0.282 0.292 1</ambient>
+            <diffuse>0.282 0.282 0.292 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_9_2_visual">
+          <pose>1.5 -0.6 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.27 0.27 0.28 1</ambient>
+            <diffuse>0.27 0.27 0.28 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_9_3_visual">
+          <pose>1.5 -0.3 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.286 0.286 0.296 1</ambient>
+            <diffuse>0.286 0.286 0.296 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_9_4_visual">
+          <pose>1.5 0 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.274 0.274 0.284 1</ambient>
+            <diffuse>0.274 0.274 0.284 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_9_5_visual">
+          <pose>1.5 0.3 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.29 0.29 0.3 1</ambient>
+            <diffuse>0.29 0.29 0.3 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_9_6_visual">
+          <pose>1.5 0.6 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.278 0.278 0.288 1</ambient>
+            <diffuse>0.278 0.278 0.288 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_9_7_visual">
+          <pose>1.5 0.9 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.294 0.294 0.304 1</ambient>
+            <diffuse>0.294 0.294 0.304 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_9_8_visual">
+          <pose>1.5 1.2 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.282 0.282 0.292 1</ambient>
+            <diffuse>0.282 0.282 0.292 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_9_9_visual">
+          <pose>1.5 1.5 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.27 0.27 0.28 1</ambient>
+            <diffuse>0.27 0.27 0.28 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_10_0_visual">
+          <pose>1.8 -1.2 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.278 0.278 0.288 1</ambient>
+            <diffuse>0.278 0.278 0.288 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_10_1_visual">
+          <pose>1.8 -0.9 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.294 0.294 0.304 1</ambient>
+            <diffuse>0.294 0.294 0.304 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_10_2_visual">
+          <pose>1.8 -0.6 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.282 0.282 0.292 1</ambient>
+            <diffuse>0.282 0.282 0.292 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_10_3_visual">
+          <pose>1.8 -0.3 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.27 0.27 0.28 1</ambient>
+            <diffuse>0.27 0.27 0.28 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_10_4_visual">
+          <pose>1.8 0 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.286 0.286 0.296 1</ambient>
+            <diffuse>0.286 0.286 0.296 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_10_5_visual">
+          <pose>1.8 0.3 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.274 0.274 0.284 1</ambient>
+            <diffuse>0.274 0.274 0.284 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_10_6_visual">
+          <pose>1.8 0.6 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.29 0.29 0.3 1</ambient>
+            <diffuse>0.29 0.29 0.3 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_10_7_visual">
+          <pose>1.8 0.9 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.278 0.278 0.288 1</ambient>
+            <diffuse>0.278 0.278 0.288 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_10_8_visual">
+          <pose>1.8 1.2 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.294 0.294 0.304 1</ambient>
+            <diffuse>0.294 0.294 0.304 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_10_9_visual">
+          <pose>1.8 1.5 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.282 0.282 0.292 1</ambient>
+            <diffuse>0.282 0.282 0.292 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_11_0_visual">
+          <pose>2.1 -1.2 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.29 0.29 0.3 1</ambient>
+            <diffuse>0.29 0.29 0.3 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_11_1_visual">
+          <pose>2.1 -0.9 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.278 0.278 0.288 1</ambient>
+            <diffuse>0.278 0.278 0.288 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_11_2_visual">
+          <pose>2.1 -0.6 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.294 0.294 0.304 1</ambient>
+            <diffuse>0.294 0.294 0.304 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_11_3_visual">
+          <pose>2.1 -0.3 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.282 0.282 0.292 1</ambient>
+            <diffuse>0.282 0.282 0.292 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_11_4_visual">
+          <pose>2.1 0 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.27 0.27 0.28 1</ambient>
+            <diffuse>0.27 0.27 0.28 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_11_5_visual">
+          <pose>2.1 0.3 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.286 0.286 0.296 1</ambient>
+            <diffuse>0.286 0.286 0.296 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_11_6_visual">
+          <pose>2.1 0.6 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.274 0.274 0.284 1</ambient>
+            <diffuse>0.274 0.274 0.284 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_11_7_visual">
+          <pose>2.1 0.9 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.29 0.29 0.3 1</ambient>
+            <diffuse>0.29 0.29 0.3 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_11_8_visual">
+          <pose>2.1 1.2 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.278 0.278 0.288 1</ambient>
+            <diffuse>0.278 0.278 0.288 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_11_9_visual">
+          <pose>2.1 1.5 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.294 0.294 0.304 1</ambient>
+            <diffuse>0.294 0.294 0.304 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_12_0_visual">
+          <pose>2.4 -1.2 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.274 0.274 0.284 1</ambient>
+            <diffuse>0.274 0.274 0.284 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_12_1_visual">
+          <pose>2.4 -0.9 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.29 0.29 0.3 1</ambient>
+            <diffuse>0.29 0.29 0.3 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_12_2_visual">
+          <pose>2.4 -0.6 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.278 0.278 0.288 1</ambient>
+            <diffuse>0.278 0.278 0.288 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_12_3_visual">
+          <pose>2.4 -0.3 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.294 0.294 0.304 1</ambient>
+            <diffuse>0.294 0.294 0.304 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_12_4_visual">
+          <pose>2.4 0 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.282 0.282 0.292 1</ambient>
+            <diffuse>0.282 0.282 0.292 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_12_5_visual">
+          <pose>2.4 0.3 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.27 0.27 0.28 1</ambient>
+            <diffuse>0.27 0.27 0.28 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_12_6_visual">
+          <pose>2.4 0.6 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.286 0.286 0.296 1</ambient>
+            <diffuse>0.286 0.286 0.296 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_12_7_visual">
+          <pose>2.4 0.9 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.274 0.274 0.284 1</ambient>
+            <diffuse>0.274 0.274 0.284 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_12_8_visual">
+          <pose>2.4 1.2 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.29 0.29 0.3 1</ambient>
+            <diffuse>0.29 0.29 0.3 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_12_9_visual">
+          <pose>2.4 1.5 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.278 0.278 0.288 1</ambient>
+            <diffuse>0.278 0.278 0.288 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_13_0_visual">
+          <pose>2.7 -1.2 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.286 0.286 0.296 1</ambient>
+            <diffuse>0.286 0.286 0.296 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_13_1_visual">
+          <pose>2.7 -0.9 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.274 0.274 0.284 1</ambient>
+            <diffuse>0.274 0.274 0.284 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_13_2_visual">
+          <pose>2.7 -0.6 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.29 0.29 0.3 1</ambient>
+            <diffuse>0.29 0.29 0.3 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_13_3_visual">
+          <pose>2.7 -0.3 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.278 0.278 0.288 1</ambient>
+            <diffuse>0.278 0.278 0.288 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_13_4_visual">
+          <pose>2.7 0 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.294 0.294 0.304 1</ambient>
+            <diffuse>0.294 0.294 0.304 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_13_5_visual">
+          <pose>2.7 0.3 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.282 0.282 0.292 1</ambient>
+            <diffuse>0.282 0.282 0.292 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_13_6_visual">
+          <pose>2.7 0.6 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.27 0.27 0.28 1</ambient>
+            <diffuse>0.27 0.27 0.28 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_13_7_visual">
+          <pose>2.7 0.9 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.286 0.286 0.296 1</ambient>
+            <diffuse>0.286 0.286 0.296 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_13_8_visual">
+          <pose>2.7 1.2 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.274 0.274 0.284 1</ambient>
+            <diffuse>0.274 0.274 0.284 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+        <visual name="tile_13_9_visual">
+          <pose>2.7 1.5 0.0002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.299 0.299 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.29 0.29 0.3 1</ambient>
+            <diffuse>0.29 0.29 0.3 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="fixed_foamboard_walls">
+      <static>true</static>
+      <link name="structure">
+        <visual name="panel_00_0_visual">
+          <pose>0.4595 0.878 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.585 0.01 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.94 0.94 0.92 1</ambient>
+            <diffuse>0.94 0.94 0.92 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+          </material>
+        </visual>
+        <collision name="panel_00_0_collision">
+          <pose>0.4595 0.878 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.585 0.01 0.4</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+                <slip1>0</slip1>
+                <slip2>0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <visual name="panel_01_0_visual">
+          <pose>1.247 0.828 0.2 0 0 -1.57079633</pose>
+          <geometry>
+            <box>
+              <size>0.11 0.01 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.94 0.94 0.92 1</ambient>
+            <diffuse>0.94 0.94 0.92 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+          </material>
+        </visual>
+        <collision name="panel_01_0_collision">
+          <pose>1.247 0.828 0.2 0 0 -1.57079633</pose>
+          <geometry>
+            <box>
+              <size>0.11 0.01 0.4</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+                <slip1>0</slip1>
+                <slip2>0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <visual name="panel_02_0_visual">
+          <pose>1.722 0.778 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.96 0.01 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.94 0.94 0.92 1</ambient>
+            <diffuse>0.94 0.94 0.92 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+          </material>
+        </visual>
+        <collision name="panel_02_0_collision">
+          <pose>1.722 0.778 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.96 0.01 0.4</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+                <slip1>0</slip1>
+                <slip2>0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <visual name="panel_03_0_visual">
+          <pose>2.197 -0.328997622 0.2 0 0 1.57079633</pose>
+          <geometry>
+            <box>
+              <size>0.696004756 0.01 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.94 0.94 0.92 1</ambient>
+            <diffuse>0.94 0.94 0.92 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+          </material>
+        </visual>
+        <collision name="panel_03_0_collision">
+          <pose>2.197 -0.328997622 0.2 0 0 1.57079633</pose>
+          <geometry>
+            <box>
+              <size>0.696004756 0.01 0.4</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+                <slip1>0</slip1>
+                <slip2>0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <visual name="panel_03_1_visual">
+          <pose>2.197 0.104004756 0.0525 0 0 1.57079633</pose>
+          <geometry>
+            <box>
+              <size>0.19 0.01 0.105</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.94 0.94 0.92 1</ambient>
+            <diffuse>0.94 0.94 0.92 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+          </material>
+        </visual>
+        <collision name="panel_03_1_collision">
+          <pose>2.197 0.104004756 0.0525 0 0 1.57079633</pose>
+          <geometry>
+            <box>
+              <size>0.19 0.01 0.105</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+                <slip1>0</slip1>
+                <slip2>0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <visual name="panel_03_2_visual">
+          <pose>2.197 0.104004756 0.335 0 0 1.57079633</pose>
+          <geometry>
+            <box>
+              <size>0.19 0.01 0.13</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.94 0.94 0.92 1</ambient>
+            <diffuse>0.94 0.94 0.92 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+          </material>
+        </visual>
+        <collision name="panel_03_2_collision">
+          <pose>2.197 0.104004756 0.335 0 0 1.57079633</pose>
+          <geometry>
+            <box>
+              <size>0.19 0.01 0.13</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+                <slip1>0</slip1>
+                <slip2>0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <visual name="panel_03_3_visual">
+          <pose>2.197 0.258403264 0.2 0 0 1.57079633</pose>
+          <geometry>
+            <box>
+              <size>0.138797017 0.01 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.94 0.94 0.92 1</ambient>
+            <diffuse>0.94 0.94 0.92 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+          </material>
+        </visual>
+        <collision name="panel_03_3_collision">
+          <pose>2.197 0.258403264 0.2 0 0 1.57079633</pose>
+          <geometry>
+            <box>
+              <size>0.138797017 0.01 0.4</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+                <slip1>0</slip1>
+                <slip2>0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <visual name="panel_03_4_visual">
+          <pose>2.197 0.412801772 0.0525 0 0 1.57079633</pose>
+          <geometry>
+            <box>
+              <size>0.19 0.01 0.105</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.94 0.94 0.92 1</ambient>
+            <diffuse>0.94 0.94 0.92 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+          </material>
+        </visual>
+        <collision name="panel_03_4_collision">
+          <pose>2.197 0.412801772 0.0525 0 0 1.57079633</pose>
+          <geometry>
+            <box>
+              <size>0.19 0.01 0.105</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+                <slip1>0</slip1>
+                <slip2>0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <visual name="panel_03_5_visual">
+          <pose>2.197 0.412801772 0.335 0 0 1.57079633</pose>
+          <geometry>
+            <box>
+              <size>0.19 0.01 0.13</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.94 0.94 0.92 1</ambient>
+            <diffuse>0.94 0.94 0.92 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+          </material>
+        </visual>
+        <collision name="panel_03_5_collision">
+          <pose>2.197 0.412801772 0.335 0 0 1.57079633</pose>
+          <geometry>
+            <box>
+              <size>0.19 0.01 0.13</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+                <slip1>0</slip1>
+                <slip2>0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <visual name="panel_03_6_visual">
+          <pose>2.197 0.640400886 0.2 0 0 1.57079633</pose>
+          <geometry>
+            <box>
+              <size>0.285198228 0.01 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.94 0.94 0.92 1</ambient>
+            <diffuse>0.94 0.94 0.92 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+          </material>
+        </visual>
+        <collision name="panel_03_6_collision">
+          <pose>2.197 0.640400886 0.2 0 0 1.57079633</pose>
+          <geometry>
+            <box>
+              <size>0.285198228 0.01 0.4</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+                <slip1>0</slip1>
+                <slip2>0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <visual name="panel_04_0_visual">
+          <pose>0.9345 -0.672 0.2 0 0 3.14159265</pose>
+          <geometry>
+            <box>
+              <size>2.535 0.01 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.94 0.94 0.92 1</ambient>
+            <diffuse>0.94 0.94 0.92 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+          </material>
+        </visual>
+        <collision name="panel_04_0_collision">
+          <pose>0.9345 -0.672 0.2 0 0 3.14159265</pose>
+          <geometry>
+            <box>
+              <size>2.535 0.01 0.4</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+                <slip1>0</slip1>
+                <slip2>0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <visual name="panel_05_0_visual">
+          <pose>-0.328 -0.58501543 0.2 0 0 1.57079633</pose>
+          <geometry>
+            <box>
+              <size>0.18396914 0.01 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.94 0.94 0.92 1</ambient>
+            <diffuse>0.94 0.94 0.92 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+          </material>
+        </visual>
+        <collision name="panel_05_0_collision">
+          <pose>-0.328 -0.58501543 0.2 0 0 1.57079633</pose>
+          <geometry>
+            <box>
+              <size>0.18396914 0.01 0.4</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+                <slip1>0</slip1>
+                <slip2>0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <visual name="panel_06_0_visual">
+          <pose>-0.4155 -0.461787174 0.2 0 0 2.74889357</pose>
+          <geometry>
+            <box>
+              <size>0.199418635 0.01 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.94 0.94 0.92 1</ambient>
+            <diffuse>0.94 0.94 0.92 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+          </material>
+        </visual>
+        <collision name="panel_06_0_collision">
+          <pose>-0.4155 -0.461787174 0.2 0 0 2.74889357</pose>
+          <geometry>
+            <box>
+              <size>0.199418635 0.01 0.4</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+                <slip1>0</slip1>
+                <slip2>0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <visual name="panel_07_0_visual">
+          <pose>-0.4155 -0.3892998 0.2 0 0 0.392699082</pose>
+          <geometry>
+            <box>
+              <size>0.199418635 0.01 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.94 0.94 0.92 1</ambient>
+            <diffuse>0.94 0.94 0.92 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+          </material>
+        </visual>
+        <collision name="panel_07_0_collision">
+          <pose>-0.4155 -0.3892998 0.2 0 0 0.392699082</pose>
+          <geometry>
+            <box>
+              <size>0.199418635 0.01 0.4</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+                <slip1>0</slip1>
+                <slip2>0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <visual name="panel_08_0_visual">
+          <pose>-0.328 -0.220002807 0.2 0 0 1.57079633</pose>
+          <geometry>
+            <box>
+              <size>0.276106614 0.01 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.94 0.94 0.92 1</ambient>
+            <diffuse>0.94 0.94 0.92 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+          </material>
+        </visual>
+        <collision name="panel_08_0_collision">
+          <pose>-0.328 -0.220002807 0.2 0 0 1.57079633</pose>
+          <geometry>
+            <box>
+              <size>0.276106614 0.01 0.4</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+                <slip1>0</slip1>
+                <slip2>0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <visual name="panel_09_0_visual">
+          <pose>-0.4155 -0.0507058131 0.2 0 0 2.74889357</pose>
+          <geometry>
+            <box>
+              <size>0.199418635 0.01 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.94 0.94 0.92 1</ambient>
+            <diffuse>0.94 0.94 0.92 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+          </material>
+        </visual>
+        <collision name="panel_09_0_collision">
+          <pose>-0.4155 -0.0507058131 0.2 0 0 2.74889357</pose>
+          <geometry>
+            <box>
+              <size>0.199418635 0.01 0.4</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+                <slip1>0</slip1>
+                <slip2>0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <visual name="panel_10_0_visual">
+          <pose>-0.4155 0.0217815603 0.2 0 0 0.392699082</pose>
+          <geometry>
+            <box>
+              <size>0.199418635 0.01 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.94 0.94 0.92 1</ambient>
+            <diffuse>0.94 0.94 0.92 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+          </material>
+        </visual>
+        <collision name="panel_10_0_collision">
+          <pose>-0.4155 0.0217815603 0.2 0 0 0.392699082</pose>
+          <geometry>
+            <box>
+              <size>0.199418635 0.01 0.4</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+                <slip1>0</slip1>
+                <slip2>0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <visual name="panel_11_0_visual">
+          <pose>-0.328 0.173849695 0.2 0 0 1.57079633</pose>
+          <geometry>
+            <box>
+              <size>0.241648897 0.01 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.94 0.94 0.92 1</ambient>
+            <diffuse>0.94 0.94 0.92 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+          </material>
+        </visual>
+        <collision name="panel_11_0_collision">
+          <pose>-0.328 0.173849695 0.2 0 0 1.57079633</pose>
+          <geometry>
+            <box>
+              <size>0.241648897 0.01 0.4</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+                <slip1>0</slip1>
+                <slip2>0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <visual name="panel_12_0_visual">
+          <pose>-0.4155 0.32591783 0.2 0 0 2.74889357</pose>
+          <geometry>
+            <box>
+              <size>0.199418635 0.01 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.94 0.94 0.92 1</ambient>
+            <diffuse>0.94 0.94 0.92 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+          </material>
+        </visual>
+        <collision name="panel_12_0_collision">
+          <pose>-0.4155 0.32591783 0.2 0 0 2.74889357</pose>
+          <geometry>
+            <box>
+              <size>0.199418635 0.01 0.4</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+                <slip1>0</slip1>
+                <slip2>0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <visual name="panel_13_0_visual">
+          <pose>-0.4155 0.398405204 0.2 0 0 0.392699082</pose>
+          <geometry>
+            <box>
+              <size>0.199418635 0.01 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.94 0.94 0.92 1</ambient>
+            <diffuse>0.94 0.94 0.92 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+          </material>
+        </visual>
+        <collision name="panel_13_0_collision">
+          <pose>-0.4155 0.398405204 0.2 0 0 0.392699082</pose>
+          <geometry>
+            <box>
+              <size>0.199418635 0.01 0.4</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+                <slip1>0</slip1>
+                <slip2>0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <visual name="panel_14_0_visual">
+          <pose>-0.328 0.656324445 0.2 0 0 1.57079633</pose>
+          <geometry>
+            <box>
+              <size>0.453351109 0.01 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.94 0.94 0.92 1</ambient>
+            <diffuse>0.94 0.94 0.92 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+          </material>
+        </visual>
+        <collision name="panel_14_0_collision">
+          <pose>-0.328 0.656324445 0.2 0 0 1.57079633</pose>
+          <geometry>
+            <box>
+              <size>0.453351109 0.01 0.4</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.4</mu>
+                <mu2>0.4</mu2>
+                <slip1>0</slip1>
+                <slip2>0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+      </link>
+    </model>
+    <model name="floor_route_tape_visual_only">
+      <static>true</static>
+      <link name="structure">
+        <visual name="tape_0_10_visual">
+          <pose>0.0779242218 0.362161517 0.0007 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.466129541 0.018 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.87 0.86 0.8 1</ambient>
+            <diffuse>0.87 0.86 0.8 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+          </material>
+        </visual>
+        <visual name="tape_1_9_visual">
+          <pose>0.0779242218 -0.0144621264 0.0007 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.466129541 0.018 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.87 0.86 0.8 1</ambient>
+            <diffuse>0.87 0.86 0.8 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+          </material>
+        </visual>
+        <visual name="tape_2_9_visual">
+          <pose>0.0779242218 -0.220002807 0.0007 0 0 0.7227267</pose>
+          <geometry>
+            <box>
+              <size>0.621501918 0.018 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.87 0.86 0.8 1</ambient>
+            <diffuse>0.87 0.86 0.8 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+          </material>
+        </visual>
+        <visual name="tape_3_11_visual">
+          <pose>1.66227263 0.104004756 0.0007 0 0 3.14159265</pose>
+          <geometry>
+            <box>
+              <size>0.135868192 0.018 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.87 0.86 0.8 1</ambient>
+            <diffuse>0.87 0.86 0.8 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+          </material>
+        </visual>
+        <visual name="tape_4_12_visual">
+          <pose>1.66227263 0.412801772 0.0007 0 0 3.14159265</pose>
+          <geometry>
+            <box>
+              <size>0.135868192 0.018 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.87 0.86 0.8 1</ambient>
+            <diffuse>0.87 0.86 0.8 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+          </material>
+        </visual>
+        <visual name="tape_5_7_visual">
+          <pose>0.808576643 -0.0846157894 0.0007 0 0 1.57079633</pose>
+          <geometry>
+            <box>
+              <size>0.37724109 0.018 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.87 0.86 0.8 1</ambient>
+            <diffuse>0.87 0.86 0.8 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+          </material>
+        </visual>
+        <visual name="tape_5_6_visual">
+          <pose>1.20145759 -0.273236334 0.0007 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.785761893 0.018 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.87 0.86 0.8 1</ambient>
+            <diffuse>0.87 0.86 0.8 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+          </material>
+        </visual>
+        <visual name="tape_6_11_visual">
+          <pose>1.59433854 -0.0846157894 0.0007 0 0 1.57079633</pose>
+          <geometry>
+            <box>
+              <size>0.37724109 0.018 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.87 0.86 0.8 1</ambient>
+            <diffuse>0.87 0.86 0.8 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+          </material>
+        </visual>
+        <visual name="tape_7_9_visual">
+          <pose>0.559782818 0.0447713146 0.0007 0 0 -2.90786158</pose>
+          <geometry>
+            <box>
+              <size>0.511495721 0.018 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.87 0.86 0.8 1</ambient>
+            <diffuse>0.87 0.86 0.8 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+          </material>
+        </visual>
+        <visual name="tape_7_8_visual">
+          <pose>0.808576643 0.258403264 0.0007 0 0 1.57079633</pose>
+          <geometry>
+            <box>
+              <size>0.308797017 0.018 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.87 0.86 0.8 1</ambient>
+            <diffuse>0.87 0.86 0.8 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+          </material>
+        </visual>
+        <visual name="tape_7_11_visual">
+          <pose>1.20145759 0.104004756 0.0007 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.785761893 0.018 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.87 0.86 0.8 1</ambient>
+            <diffuse>0.87 0.86 0.8 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+          </material>
+        </visual>
+        <visual name="tape_8_10_visual">
+          <pose>0.559782818 0.387481645 0.0007 0 0 -3.04017032</pose>
+          <geometry>
+            <box>
+              <size>0.500157881 0.018 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.87 0.86 0.8 1</ambient>
+            <diffuse>0.87 0.86 0.8 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+          </material>
+        </visual>
+        <visual name="tape_8_12_visual">
+          <pose>1.20145759 0.412801772 0.0007 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.785761893 0.018 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.87 0.86 0.8 1</ambient>
+            <diffuse>0.87 0.86 0.8 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+          </material>
+        </visual>
+        <visual name="tape_9_10_visual">
+          <pose>0.310988992 0.173849695 0.0007 0 0 1.57079633</pose>
+          <geometry>
+            <box>
+              <size>0.376623644 0.018 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.87 0.86 0.8 1</ambient>
+            <diffuse>0.87 0.86 0.8 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+          </material>
+        </visual>
+        <visual name="tape_11_12_visual">
+          <pose>1.59433854 0.258403264 0.0007 0 0 1.57079633</pose>
+          <geometry>
+            <box>
+              <size>0.308797017 0.018 0.0002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.87 0.86 0.8 1</ambient>
+            <diffuse>0.87 0.86 0.8 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>

@@ -1,0 +1,43 @@
+{
+  "world_name": "logitle",
+  "map_resolution_m": 0.01,
+  "wall_height_m": 0.40,
+  "wall_thickness_m": 0.01,
+  "floor_friction": 0.8,
+  "wall_friction": 0.4,
+  "floor_restitution": 0.0,
+  "physics_step_s": 0.001,
+  "tile_size_m": 0.30,
+  "tape_width_m": 0.018,
+  "scan_height_m": 0.15,
+  "route_check_radius_m": 0.10,
+  "wall_vertices_source_pixels": [
+    [32.0, 7.5], [63.5, 7.5], [63.5, 9.5], [82.5, 9.5],
+    [82.5, 38.5], [32.0, 38.5]
+  ],
+  "docking_bays": {"shoulder_x_m": -0.328, "depth_m": 0.175, "included_angle_deg": 45.0, "node_ids": ["0", "1", "2"]},
+  "conveyors": [
+    {"name": "conveyor1", "node": "3", "x": 2.25, "y": 0.10400475561618805, "yaw": 0.0, "length_m": 0.62, "width_m": 0.13, "belt_center_z_m": 0.175, "omx": "omx3"},
+    {"name": "conveyor2", "node": "4", "x": 2.25, "y": 0.4128017723560333, "yaw": 0.0, "length_m": 0.62, "width_m": 0.13, "belt_center_z_m": 0.175, "omx": "omx4"}
+  ],
+  "wall_openings": [
+    {"conveyor": "conveyor1", "wall_x_m": 2.197, "width_m": 0.18, "bottom_z_m": 0.105, "top_z_m": 0.27},
+    {"conveyor": "conveyor2", "wall_x_m": 2.197, "width_m": 0.18, "bottom_z_m": 0.105, "top_z_m": 0.27}
+  ],
+  "equipment": [
+    {"name": "omx1", "kind": "omx", "role": "pickup", "node": "5", "x": 0.8085766434669495, "y": -0.56, "yaw": 0.0},
+    {"name": "omx2", "kind": "omx", "role": "pickup", "node": "6", "x": 1.5943385362625122, "y": -0.56, "yaw": 0.0},
+    {"name": "omx3", "kind": "omx", "role": "workstation", "node": "3", "x": 2.05, "y": 0.26400475561618805, "yaw": 3.141592653589793},
+    {"name": "omx4", "kind": "omx", "role": "workstation", "node": "4", "x": 2.05, "y": 0.5728017723560333, "yaw": 3.141592653589793}
+  ],
+  "assumptions": [
+    "Outer wall uses source-map coordinates; each docking V has a 45-degree included angle, with each panel at 22.5 degrees to the +X centerline, as clarified by the user and reference photos.",
+    "The upper-left raster step was removed per the reference photos: the shoulder wall continues straight from the first V to the outer top corner.",
+    "Wall height 40 cm and thickness 10 mm are estimates, not measurements.",
+    "Foamboard is modeled as fixed rigid panels. Bending, tearing and falling are not simulated.",
+    "Black models are four OMX follower arms. Each horizontal conveyor passes through a wall window and has one arm on its upper (+Y) side, facing down toward the belt (yaw=pi).",
+    "Equipment positions, wall-window dimensions and arm dimensions are approximations; arms and belts are static.",
+    "Friction 0.8 is a tuning starting point, not a measured tile/rubber coefficient.",
+    "Source GeoJSON coordinates are local map meters despite its EPSG:3857 metadata."
+  ]
+}
